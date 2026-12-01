@@ -1,8 +1,7 @@
 ---
 import Container from '~/components/Container.astro'
 import HomeHero from '~/components/HomeHero.astro'
-import MemberCelebration from '~/components/MemberCelebration.astro'
-import NoticeChannelTransition from '~/components/NoticeChannelTransition.astro'
+import HomeLatestBlog from '~/components/HomeLatestBlog.astro'
 import LucideIcon from '~/components/LucideIcon.astro'
 import SiteLayout from '~/layouts/SiteLayout.astro'
 import { allEvents, allPartners, computed } from '@/data/computed'
@@ -64,34 +63,6 @@ const participationPaths = [
       </Container>
     </section>
 
-    <NoticeChannelTransition />
-
-    <MemberCelebration />
-
-    <section class="home-section home-participation">
-      <Container maxWidth="7xl">
-        <div class="home-section-heading">
-          <h2>필요한 방식으로 참여하세요</h2>
-          <p>가입부터 정회원, 동아리 활동까지 각 단계에 필요한 안내를 한곳에서 확인할 수 있습니다.</p>
-        </div>
-
-        <div class="home-path-list">
-          {participationPaths.map((path) => (
-            <a href={path.href} class="home-path-row">
-              <span class="home-path-copy">
-                <strong>{path.title}</strong>
-                <span>{path.description}</span>
-              </span>
-              <span class="home-path-action">
-                {path.action}
-                <LucideIcon name="arrow-right" size={16} />
-              </span>
-            </a>
-          ))}
-        </div>
-      </Container>
-    </section>
-
     <section class="home-section home-records">
       <Container maxWidth="7xl">
         <div class="home-section-heading home-section-heading-row">
@@ -124,6 +95,32 @@ const participationPaths = [
                 </div>
               </div>
             </article>
+          ))}
+        </div>
+      </Container>
+    </section>
+
+    <HomeLatestBlog />
+
+    <section class="home-section home-participation">
+      <Container maxWidth="7xl">
+        <div class="home-section-heading">
+          <h2>필요한 방식으로 참여하세요</h2>
+          <p>가입부터 정회원, 동아리 활동까지 각 단계에 필요한 안내를 한곳에서 확인할 수 있습니다.</p>
+        </div>
+
+        <div class="home-path-list">
+          {participationPaths.map((path) => (
+            <a href={path.href} class="home-path-row">
+              <span class="home-path-copy">
+                <strong>{path.title}</strong>
+                <span>{path.description}</span>
+              </span>
+              <span class="home-path-action">
+                {path.action}
+                <LucideIcon name="arrow-right" size={16} />
+              </span>
+            </a>
           ))}
         </div>
       </Container>

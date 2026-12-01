@@ -1,0 +1,124 @@
+---
+import Container from './Container.astro'
+import LucideIcon from './LucideIcon.astro'
+import { siteData } from '@/data/siteData'
+
+const blogUrl = import.meta.env.DEV
+  ? `${siteData.sites.development.blog}/`
+  : `${new URL(siteData.sites.production.blog).pathname}/`
+---
+
+<section class="latest-blog" aria-labelledby="latest-blog-title" data-blog-url={blogUrl}>
+  <Container maxWidth="7xl">
+    <div class="latest-blog-inner">
+      <div>
+        <h2 id="latest-blog-title">블로그 최신 글</h2>
+        <p class="latest-blog-post" hidden>
+          <span class="latest-blog-category"></span>
+          <a class="latest-blog-title"></a>
+        </p>
+        <p class="latest-blog-description" hidden></p>
+      </div>
+      <a class="latest-blog-link" href={blogUrl}>
+        공식 블로그
+        <LucideIcon name="arrow-right" size={16} />
+      </a>
+    </div>
+  </Container>
+</section>
+
+<script>
+  const section = document.querySelector<HTMLElement>('[data-blog-url]')
+  const blogUrl = section?.dataset.blogUrl
+  const post = section?.querySelector<HTMLElement>('.latest-blog-post')
+  const category = section?.querySelector<HTMLElement>('.latest-blog-category')
+  const title = section?.querySelector<HTMLAnchorElement>('.latest-blog-title')
+  const description = section?.querySelector<HTMLElement>('.latest-blog-description')
+
+  if (blogUrl && post && category && title && description) {
+    const blog = new URL(blogUrl, window.location.origin)
+    try {
+      const response = await fetch(new URL('latest.json', blog))
+      if (response.ok) {
+        const latest = await response.json()
+        if (
+          typeof latest?.path === 'string' &&
+          typeof latest.title === 'string' &&
+          typeof latest.description === 'string' &&
+          typeof latest.category === 'string'
+        ) {
+          const link = new URL(latest.path, blog)
+          if (link.origin === blog.origin && link.pathname.startsWith(blog.pathname)) {
+            category.textContent = latest.category
+            title.textContent = latest.title
+            title.href = link.href
+            description.textContent = latest.description
+            description.hidden = false
+            post.hidden = false
+          }
+        }
+      }
+    } catch {
+      // Keep the blog link available while the feed is unavailable.
+    }
+  }
+</script>
+
+<style>
+  .latest-blog {
+    padding-block: 26px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .latest-blog-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 28px;
+  }
+
+  h2 {
+    margin: 0;
+    color: #475569;
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+
+  .latest-blog-post {
+    margin: 8px 0 0;
+  }
+
+  .latest-blog-category {
+    margin-inline-end: 8px;
+    color: #1e3a8a;
+    font-size: 0.8125rem;
+    font-weight: 700;
+  }
+
+  .latest-blog-title {
+    color: #0f172a;
+    font-size: 1.125rem;
+    font-weight: 800;
+  }
+
+  .latest-blog-title:hover {
+    text-decoration: underline;
+  }
+
+  .latest-blog-description {
+    margin: 4px 0 0;
+    color: #475569;
+    font-size: 0.875rem;
+  }
+
+  .latest-blog-link {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 7px;
+    color: #1e3a8a;
+    font-size: 0.875rem;
+    font-weight: 750;
+  }
+</style>
