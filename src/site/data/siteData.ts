@@ -60,7 +60,7 @@ export const siteData = {
     },
     development: {
       official: 'http://127.0.0.1:4331',
-      blog: 'http://127.0.0.1:4321/blog',
+      blog: 'http://127.0.0.1:4332/blog',
     },
   },
 
