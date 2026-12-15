@@ -1,7 +1,8 @@
 ---
-const noticeUrl = import.meta.env.DEV
-  ? 'http://127.0.0.1:4322/blog/notice/018/'
-  : 'https://ssafynity.github.io/blog/notice/018/'
+import { siteData } from '@/data/siteData'
+
+const blogUrl = import.meta.env.DEV ? siteData.sites.development.blog : siteData.sites.production.blog
+const noticeUrl = `${blogUrl}/notice/018/`
 ---
 
 <section class="celebration" aria-labelledby="celebration-title">
