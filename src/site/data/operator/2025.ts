@@ -4,7 +4,7 @@
 export const operator2025 = {
   generation:   4,
   year:         2025,
-  memberCount:  15,
+  memberCount:  14,
   teamCount:    4,
   achievements: [
     { text: '운영 지속성 확보를 위한 업무 계정·도구 인수인계 체계 수립' },
