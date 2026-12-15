@@ -21,7 +21,7 @@ export const operator2026 = {
       name: '기획팀',
       nameEn: 'Planning',
       desc: '동문회 행사의 기획·준비 전반을 담당합니다.',
-      vacancies: 1,
+      vacancies: 0,
       members: [
         { role: '팀장', name: '김병완', cohort: 6, campus: '광주', url: 'https://www.linkedin.com/in/lactea94' },
         { role: '팀원', name: '이준호', cohort: 8, campus: '대전', url: 'https://github.com/LJH5' },
@@ -33,7 +33,7 @@ export const operator2026 = {
       name: '홍보팀',
       nameEn: 'Public Relations',
       desc: 'SNS 채널 운영과 온·오프라인 홍보·디자인 물품을 담당합니다.',
-      vacancies: 3,
+      vacancies: 0,
       members: [
         { role: '팀장', name: '고준수', cohort: 8, campus: '광주', url: 'https://www.instagram.com/kojunsu1004' },
         { role: '팀원', name: '안재영', cohort: 6, campus: '서울' },

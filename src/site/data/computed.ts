@@ -49,7 +49,7 @@ export type OperatorGroup = {
   nameEn?:    string  // 영문 팀명 (조직 안내 카드 상단 표시용)
   desc:       string
   members:    readonly OperatorMember[]
-  vacancies?: number  // 현재 모집 인원 (0이면 마감, undefined면 미표시)
+  vacancies?: number | null  // 0은 인원 미정, null은 마감, undefined는 미표시
 }
 
 export type OperatorAchievement = {

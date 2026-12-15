@@ -128,11 +128,10 @@ const teamsWithVacancies = currentOperator.groups.filter(
 
         {teamsWithVacancies.length > 0 && (
           <div class="astro-reveal" data-reveal-delay="300">
-            <Kicker className="text-[10px] font-black text-blue-600 uppercase tracking-widest mb-4">현재 공석</Kicker>
+            <Kicker className="text-[10px] font-black text-blue-600 uppercase tracking-widest mb-4">팀별 모집 인원</Kicker>
             <div class="flex flex-col gap-2">
               {teamsWithVacancies.map((group) => {
-                const open = group.vacancies ?? 0
-                const closed = open === 0
+                const closed = group.vacancies === null
 
                 return (
                   <div
@@ -150,7 +149,7 @@ const teamsWithVacancies = currentOperator.groups.filter(
                       </span>
                     ) : (
                       <span class="shrink-0 ml-4 text-[10px] font-black px-2.5 py-1 rounded-full bg-blue-100 text-blue-700">
-                        {open}명 모집 중
+                        {group.vacancies === 0 ? '0명(인원 미정)' : `${group.vacancies}명 모집 중`}
                       </span>
                     )}
                   </div>
